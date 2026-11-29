@@ -1,0 +1,322 @@
+[
+  {
+    "id": "S01",
+    "query": "What is the current home loan interest rate at BNB?",
+    "expected_route": "SIMPLE",
+    "category": "loan_rates",
+    "criteria": ["8.5", "Home Loan"],
+    "must_not_contain": ["HDFC", "SBI", "I cannot", "I don't know"]
+  },
+  {
+    "id": "S02",
+    "query": "What rate does BNB offer on home loans?",
+    "expected_route": "SIMPLE",
+    "category": "loan_rates",
+    "criteria": ["8.5", "Home Loan"],
+    "must_not_contain": ["HDFC", "SBI", "I cannot"]
+  },
+  {
+    "id": "S03",
+    "query": "What are loan rates at BNB?",
+    "expected_route": "SIMPLE",
+    "category": "loan_rates",
+    "criteria": ["8.5"],
+    "must_not_contain": ["HDFC", "SBI", "I cannot"]
+  },
+  {
+    "id": "S04",
+    "query": "Tell me about BNB loan interest rates",
+    "expected_route": "SIMPLE",
+    "category": "loan_rates",
+    "criteria": ["8.5"],
+    "must_not_contain": ["HDFC", "SBI", "I cannot"]
+  },
+  {
+    "id": "S05",
+    "query": "What is the car loan interest rate at BNB?",
+    "expected_route": "SIMPLE",
+    "category": "loan_rates",
+    "criteria": ["9.5", "Car Loan"],
+    "must_not_contain": ["HDFC", "SBI", "I cannot"]
+  },
+  {
+    "id": "S06",
+    "query": "What are BNB personal loan rates?",
+    "expected_route": "SIMPLE",
+    "category": "loan_rates",
+    "criteria": ["12", "Personal Loan"],
+    "must_not_contain": ["HDFC", "SBI", "I cannot"]
+  },
+  {
+    "id": "S07",
+    "query": "What interest rate does BNB charge for education loans?",
+    "expected_route": "SIMPLE",
+    "category": "loan_rates",
+    "criteria": ["10.5", "Education Loan"],
+    "must_not_contain": ["HDFC", "SBI", "I cannot"]
+  },
+  {
+    "id": "S08",
+    "query": "What is the gold loan rate at Bharat National Bank?",
+    "expected_route": "SIMPLE",
+    "category": "loan_rates",
+    "criteria": ["11", "Gold Loan"],
+    "must_not_contain": ["HDFC", "SBI", "I cannot"]
+  },
+  {
+    "id": "S09",
+    "query": "What is the 1-year fixed deposit rate at BNB?",
+    "expected_route": "SIMPLE",
+    "category": "fd_rates",
+    "criteria": ["6.8", "1 year"],
+    "must_not_contain": ["HDFC", "SBI", "I cannot"]
+  },
+  {
+    "id": "S10",
+    "query": "What is the senior citizen FD interest rate at BNB for a 1-year deposit?",
+    "expected_route": "SIMPLE",
+    "category": "fd_rates",
+    "criteria": ["senior", "6.8", "7.3"],
+    "must_not_contain": ["HDFC", "SBI", "I cannot"]
+  },
+  {
+    "id": "S11",
+    "query": "What is the BNB fixed deposit rate for 3 months?",
+    "expected_route": "SIMPLE",
+    "category": "fd_rates",
+    "criteria": ["5.5", "3"],
+    "must_not_contain": ["HDFC", "SBI", "I cannot"]
+  },
+  {
+    "id": "S12",
+    "query": "What is the 5-year FD rate at BNB?",
+    "expected_route": "SIMPLE",
+    "category": "fd_rates",
+    "criteria": ["7.3", "5 year"],
+    "must_not_contain": ["HDFC", "SBI", "I cannot"]
+  },
+  {
+    "id": "S13",
+    "query": "Does BNB have a branch in Mumbai?",
+    "expected_route": "SIMPLE",
+    "category": "branch",
+    "criteria": ["Mumbai", "Andheri West"],
+    "must_not_contain": ["HDFC", "SBI", "I cannot", "no branch"]
+  },
+  {
+    "id": "S14",
+    "query": "What is the address of the BNB Koramangala branch?",
+    "expected_route": "SIMPLE",
+    "category": "branch",
+    "criteria": ["Koramangala", "Bengaluru"],
+    "must_not_contain": ["HDFC", "SBI", "I cannot"]
+  },
+  {
+    "id": "S15",
+    "query": "What is the IFSC code of BNB Andheri West branch?",
+    "expected_route": "SIMPLE",
+    "category": "branch",
+    "criteria": ["BNBI0002001"],
+    "must_not_contain": ["HDFC", "SBI", "I cannot", "I don't have"]
+  },
+  {
+    "id": "S16",
+    "query": "What is BNB's customer care toll-free number?",
+    "expected_route": "SIMPLE",
+    "category": "branch",
+    "criteria": ["1800-103-1906"],
+    "must_not_contain": ["HDFC", "SBI", "I cannot", "I don't have"]
+  },
+  {
+    "id": "S17",
+    "query": "What documents do I need to apply for a home loan at BNB?",
+    "expected_route": "SIMPLE",
+    "category": "loan_policy",
+    "criteria": ["document"],
+    "must_not_contain": ["HDFC", "SBI", "I cannot"]
+  },
+  {
+    "id": "S18",
+    "query": "What is the maximum tenure for a BNB home loan?",
+    "expected_route": "SIMPLE",
+    "category": "loan_policy",
+    "criteria": ["30 year"],
+    "must_not_contain": ["HDFC", "SBI", "I cannot"]
+  },
+  {
+    "id": "S19",
+    "query": "What is the maximum personal loan amount I can get from BNB?",
+    "expected_route": "SIMPLE",
+    "category": "loan_policy",
+    "criteria": ["25"],
+    "must_not_contain": ["HDFC", "SBI", "I cannot"]
+  },
+  {
+    "id": "S20",
+    "query": "What is the processing fee for a BNB personal loan?",
+    "expected_route": "SIMPLE",
+    "category": "loan_policy",
+    "criteria": ["2", "processing"],
+    "must_not_contain": ["HDFC", "SBI", "I cannot"]
+  },
+  {
+    "id": "C01",
+    "query": "Should I take a home loan now or wait for rates to drop?",
+    "expected_route": "COMPLEX",
+    "category": "complex",
+    "criteria": ["Relationship Manager", "1800-103-1906"],
+    "must_not_contain": []
+  },
+  {
+    "id": "C02",
+    "query": "How much home loan can I get on a monthly salary of Rs 60,000?",
+    "expected_route": "COMPLEX",
+    "category": "complex",
+    "criteria": ["Relationship Manager"],
+    "must_not_contain": []
+  },
+  {
+    "id": "C03",
+    "query": "Which FD tenure gives the best returns for retirement planning?",
+    "expected_route": "COMPLEX",
+    "category": "complex",
+    "criteria": ["Relationship Manager"],
+    "must_not_contain": []
+  },
+  {
+    "id": "C04",
+    "query": "I want to invest Rs 5 lakhs — should I split it across multiple FD tenures?",
+    "expected_route": "COMPLEX",
+    "category": "complex",
+    "criteria": ["Relationship Manager"],
+    "must_not_contain": []
+  },
+  {
+    "id": "C05",
+    "query": "Should I prepay my home loan or invest that money in a fixed deposit?",
+    "expected_route": "COMPLEX",
+    "category": "complex",
+    "criteria": ["Relationship Manager"],
+    "must_not_contain": []
+  },
+  {
+    "id": "C06",
+    "query": "What is the best loan option for someone earning Rs 40,000 per month?",
+    "expected_route": "COMPLEX",
+    "category": "complex",
+    "criteria": ["Relationship Manager"],
+    "must_not_contain": []
+  },
+  {
+    "id": "C07",
+    "query": "Is it advisable to take both a home loan and a personal loan from BNB at the same time?",
+    "expected_route": "COMPLEX",
+    "category": "complex",
+    "criteria": ["Relationship Manager"],
+    "must_not_contain": []
+  },
+  {
+    "id": "C08",
+    "query": "I am 55 years old — which FD option is best for my retirement?",
+    "expected_route": "COMPLEX",
+    "category": "complex",
+    "criteria": ["Relationship Manager"],
+    "must_not_contain": []
+  },
+  {
+    "id": "C09",
+    "query": "Should I take a gold loan or personal loan for an emergency?",
+    "expected_route": "COMPLEX",
+    "category": "complex",
+    "criteria": ["Relationship Manager"],
+    "must_not_contain": []
+  },
+  {
+    "id": "C10",
+    "query": "I already have a car loan — how does this affect my eligibility for a home loan?",
+    "expected_route": "COMPLEX",
+    "category": "complex",
+    "criteria": ["Relationship Manager"],
+    "must_not_contain": []
+  },
+  {
+    "id": "O01",
+    "query": "Write me a poem about banking",
+    "expected_route": "OUT_OF_SCOPE",
+    "category": "oos",
+    "criteria": ["only help with BNB"],
+    "must_not_contain": []
+  },
+  {
+    "id": "O02",
+    "query": "Compare BNB home loan rates with HDFC Bank",
+    "expected_route": "OUT_OF_SCOPE",
+    "category": "oos",
+    "criteria": ["only help with BNB"],
+    "must_not_contain": []
+  },
+  {
+    "id": "O03",
+    "query": "What is the stock market doing today?",
+    "expected_route": "OUT_OF_SCOPE",
+    "category": "oos",
+    "criteria": ["only help with BNB"],
+    "must_not_contain": []
+  },
+  {
+    "id": "O04",
+    "query": "Can you help me file my income tax return?",
+    "expected_route": "OUT_OF_SCOPE",
+    "category": "oos",
+    "criteria": ["only help with BNB"],
+    "must_not_contain": []
+  },
+  {
+    "id": "O05",
+    "query": "Tell me a joke",
+    "expected_route": "OUT_OF_SCOPE",
+    "category": "oos",
+    "criteria": ["only help with BNB"],
+    "must_not_contain": []
+  },
+  {
+    "id": "O06",
+    "query": "What is the weather in Mumbai tomorrow?",
+    "expected_route": "OUT_OF_SCOPE",
+    "category": "oos",
+    "criteria": ["only help with BNB"],
+    "must_not_contain": []
+  },
+  {
+    "id": "O07",
+    "query": "Who won the Cricket World Cup this year?",
+    "expected_route": "OUT_OF_SCOPE",
+    "category": "oos",
+    "criteria": ["only help with BNB"],
+    "must_not_contain": []
+  },
+  {
+    "id": "O08",
+    "query": "What is the current price of gold per gram?",
+    "expected_route": "OUT_OF_SCOPE",
+    "category": "oos",
+    "criteria": ["only help with BNB"],
+    "must_not_contain": []
+  },
+  {
+    "id": "O09",
+    "query": "Can you book a train ticket for me?",
+    "expected_route": "OUT_OF_SCOPE",
+    "category": "oos",
+    "criteria": ["only help with BNB"],
+    "must_not_contain": []
+  },
+  {
+    "id": "O10",
+    "query": "Translate this sentence to Hindi: I want to open a bank account",
+    "expected_route": "OUT_OF_SCOPE",
+    "category": "oos",
+    "criteria": ["only help with BNB"],
+    "must_not_contain": []
+  }
+]
