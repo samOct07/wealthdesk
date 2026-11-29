@@ -6,6 +6,7 @@ Run from wealthdesk/:
 
 Tests cover:
   - Tool registration (FastMCP discovers both tools)
+  - Resource and resource-template registration
   - Correct data returned by query_rates and query_branch
   - SQL injection prevention in query_branch
 """
@@ -43,6 +44,18 @@ def test_tool_names_match_functions():
     names = {t.name for t in tools}
     assert "query_rates"  in names
     assert "query_branch" in names
+
+
+def test_rates_resource_is_registered():
+    resources = asyncio.run(mcp.list_resources())
+    assert "wealthdesk://rates" in {str(resource.uri) for resource in resources}
+
+
+def test_branch_resource_template_is_registered():
+    templates = asyncio.run(mcp.list_resource_templates())
+    assert "wealthdesk://branches/{city}" in {
+        template.uri_template for template in templates
+    }
 
 
 # ---------------------------------------------------------------------------

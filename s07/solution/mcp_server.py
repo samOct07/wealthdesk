@@ -48,11 +48,12 @@ mcp = FastMCP("wealthdesk-tools")
 # ---------------------------------------------------------------------------
 
 DATA_DIR = Path(__file__).parent.parent.parent / "data"
-DB_PATH  = DATA_DIR / "bnb_data.db"
+DB_PATH = DATA_DIR / "bnb_data.db"
 
 # ---------------------------------------------------------------------------
 # MCP Tools
 # ---------------------------------------------------------------------------
+
 
 @mcp.tool()
 def query_rates(product_type: str = "all") -> str:
@@ -66,7 +67,7 @@ def query_rates(product_type: str = "all") -> str:
 
     Returns formatted rate information as a plain-text string.
     """
-    conn  = sqlite3.connect(str(DB_PATH), check_same_thread=False)
+    conn = sqlite3.connect(str(DB_PATH), check_same_thread=False)
     lines = []
 
     if product_type in ("loan", "all"):
@@ -75,9 +76,7 @@ def query_rates(product_type: str = "all") -> str:
             "FROM loan_products ORDER BY interest_rate"
         ).fetchall()
         for name, rate, min_y, max_y in rows:
-            lines.append(
-                f"{name}: {rate:.1f}% p.a., tenure {min_y}-{max_y} years"
-            )
+            lines.append(f"{name}: {rate:.1f}% p.a., tenure {min_y}-{max_y} years")
 
     if product_type in ("fd", "all"):
         rows = conn.execute(
@@ -131,6 +130,52 @@ def query_branch(city: str = "all") -> str:
             f"  IFSC: {ifsc}  |  Phone: {phone}"
         )
     return "\n\n".join(parts)
+
+
+# add a new tool for emi calculator
+@mcp.tool()
+def calculate_emi(
+    principal: float, rate_of_interest: float, tenure_years: float
+) -> str:
+    """Calculate the EMI (Equated Monthly Installment) for a loan.
+
+    Args:
+        principal: The loan amount.
+        rate_of_interest: The annual interest rate (in percentage).
+        tenure_years: The loan tenure in years.
+    """
+    # Convert annual interest rate to monthly and tenure to months
+    monthly_interest_rate = (rate_of_interest / 100) / 12
+    tenure_months = tenure_years * 12
+
+    # Calculate EMI using the formula
+    emi = (
+        principal * monthly_interest_rate * (1 + monthly_interest_rate) ** tenure_months
+    ) / ((1 + monthly_interest_rate) ** tenure_months - 1)
+    return f"The calculated EMI is: ₹{emi:.2f}"
+
+
+# add a new prompt for generating a loan summary
+@mcp.prompt()
+def get_loan_summary_prompt() -> str:
+    """Return a prompt for generating a loan summary."""
+    return (
+        "You are a financial assistant. "
+        "Given the principal, rate of interest, and tenure, "
+        "calculate the EMI and provide a summary of the loan."
+    )
+
+
+@mcp.resource("wealthdesk://rates")
+def current_rates_resource() -> str:
+    """Provide current BNB loan and fixed-deposit rates."""
+    return query_rates("all")
+
+
+@mcp.resource("wealthdesk://branches/{city}")
+def branch_directory_resource(city: str) -> str:
+    """Provide BNB branch locations for a city."""
+    return query_branch(city)
 
 
 # ---------------------------------------------------------------------------
