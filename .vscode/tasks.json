@@ -1,0 +1,16 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run S08 WealthDesk Agent",
+			"type": "shell",
+			"command": "bash",
+			"args": [
+				"-lc",
+				"if ! grep -q ^GROQ_API_KEY=. .env; then echo GROQ_API_KEY-is-missing-from-.env; exit 1; fi && GROQ_API_KEY=$(grep ^GROQ_API_KEY= .env | head -n 1 | cut -d= -f2-) && export GROQ_API_KEY && PYTHONPATH=s08/starter ./.venv-py312/bin/python -m wealthdesk.agent"
+			],
+			"isBackground": false,
+			"group": "build"
+		}
+	]
+}

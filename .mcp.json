@@ -1,0 +1,15 @@
+{
+	"mcpServers": {
+		"wealthdesk-tools": {
+			"type": "stdio",
+			"command": "/Users/macbookpro/Code/wealthdesk/.venv-py312/bin/python",
+			"args": [
+				"/Users/macbookpro/Code/wealthdesk/s07/solution/mcp_server.py"
+			],
+			"tools": [
+				"query_rates",
+				"query_branch"
+			]
+		}
+	}
+}

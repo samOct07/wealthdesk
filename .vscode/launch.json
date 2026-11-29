@@ -13,6 +13,16 @@
                 "PYTHONPATH": "${workspaceFolder}/s${input:sessionNumber}/solution"
             },
             "justMyCode": true
+        },
+        {
+            "name": "Debug S07 MCP server",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/s07/solution/mcp_server.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv-py312/bin/python",
+            "justMyCode": true
         }
     ],
     "inputs": [
@@ -26,8 +36,6 @@
                 "03",
                 "04",
                 "05",
-                "06",
-                "07",
                 "08",
                 "09",
                 "10",
