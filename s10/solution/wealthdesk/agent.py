@@ -55,6 +55,7 @@ def build_graph(checkpointer=None):
     builder.add_node("classify", classify)
     builder.add_node("call_documents_agent [subgraph]", call_documents_agent)
     builder.add_node("call_rates_agent [subgraph]", call_rates_agent)
+    builder.add_node("call_branch_agent [subgraph]", call_branch_agent)
     builder.add_node("escalate", escalate)
     builder.add_node("decline", decline)
 
@@ -68,6 +69,7 @@ def build_graph(checkpointer=None):
         {
             "call_documents_agent": "call_documents_agent [subgraph]",
             "call_rates_agent": "call_rates_agent [subgraph]",
+            "call_branch_agent": "call_branch_agent [subgraph]",
             "escalate": "escalate",
             "decline": "decline",
         },

@@ -226,6 +226,9 @@ def _rates_respond(state: WealthDeskState) -> dict:
         ],
     }
 
+def _branch_respond(state: WealthDeskState) -> dict:
+
+
 
 # ---------------------------------------------------------------------------
 # TODO 1 of 4 — implement create_documents_agent()
@@ -293,10 +296,20 @@ def create_rates_agent():
     return builder.compile()
 
 
+def create_branch_agent():
+    """Return a compiled Branch Agent subgraph (respond → END)."""
+    builder = StateGraph(WealthDeskState)
+    builder.add_node("respond", _branch_respond)
+    builder.set_entry_point("respond")
+    builder.add_edge("respond", END)
+    return builder.compile()
+
+
 # Module-level instances — built once at import time, reused for every query.
 # If TODO 1 or 2 raises, this line raises too — fix TODOs 1 and 2 first.
 _documents_agent = create_documents_agent()
 _rates_agent = create_rates_agent()
+_branch_agent = create_branch_agent()
 
 
 # ---------------------------------------------------------------------------
@@ -453,6 +466,26 @@ def call_rates_agent(state: WealthDeskState) -> dict:
         "response": result["response"],
         "history": result.get("history", state.get("history", [])),
         "specialist": "rates_agent",
+    }
+
+
+def call_branch_agent(state: WealthDeskState) -> dict:
+    """Supervisor node: delegate BRANCH query to Branch Agent subgraph."""
+    print("[WealthDesk] Supervisor → Branch Agent")
+    result = _branch_agent.invoke(
+        {
+            "customer_message": state["customer_message"],
+            "history": state.get("history", []),
+            "response": "",
+            "query_type": state.get("query_type", "BRANCH"),
+            "retrieved_docs": [],
+            "specialist": "",
+        }
+    )
+    return {
+        "response": result["response"],
+        "history": result.get("history", state.get("history", [])),
+        "specialist": "branch_agent",
     }
 
 

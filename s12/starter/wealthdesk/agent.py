@@ -14,7 +14,7 @@ from .nodes import (
     classify,
     decline,
     escalate,
-    route_supervisor,
+    route_query,
 )
 from .state import WealthDeskState
 
@@ -30,7 +30,7 @@ def build_graph(checkpointer=None):
     builder.add_node("decline",               decline)
 
     builder.add_edge(START, "classify")
-    builder.add_conditional_edges("classify", route_supervisor, {
+    builder.add_conditional_edges("classify", route_query, {
         "call_documents_agent": "call_documents_agent",
         "call_rates_agent":     "call_rates_agent",
         "escalate":             "escalate",
