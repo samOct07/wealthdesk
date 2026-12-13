@@ -25,15 +25,7 @@ from .state import WealthDeskState
 def build_graph(checkpointer=None):
     builder = StateGraph(WealthDeskState)
 
-    # ---------------------------------------------------------------------------
-    # TODO 6 — Wire up the guard node
-    #
-    # S13 adds a guard node that runs BEFORE the classifier.
-    # The graph is now: Guard → [Blocked | Classify] → ...
-    #
-    # Steps:
-    #   1. Register "guard" node:
-    #        builder.add_node("guard", guard)
+    builder.add_node("guard", guard)
     #   2. Register "blocked" node:
     #        builder.add_node("blocked", blocked)
     #   3. Add the existing nodes below (already done for you).

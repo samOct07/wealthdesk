@@ -15,6 +15,7 @@ Architecture:
 Run:
     streamlit run app.py   (from inside s13/solution/)
 """
+
 import sys
 import time
 from pathlib import Path
@@ -27,14 +28,14 @@ from dotenv import load_dotenv
 sys.path.insert(0, str(Path(__file__).parent))
 load_dotenv()
 
-from wealthdesk.agent import build_graph                    # noqa: E402
-from wealthdesk.config import SAFE_COMPLIANCE_RESPONSE      # noqa: E402
-import wealthdesk.nodes as _nodes                           # noqa: E402
-
+from wealthdesk.agent import build_graph  # noqa: E402
+from wealthdesk.config import SAFE_COMPLIANCE_RESPONSE  # noqa: E402
+import wealthdesk.nodes as _nodes  # noqa: E402
 
 # ---------------------------------------------------------------------------
 # Token streaming — bridges llm.stream() in nodes.py to the Streamlit UI
 # ---------------------------------------------------------------------------
+
 
 class _StreamingState:
     def __init__(self, placeholder, token_delay: float = 0.0) -> None:
@@ -57,16 +58,17 @@ class _StreamingState:
 # Helper functions (pure, testable -- no Streamlit calls)
 # ---------------------------------------------------------------------------
 
+
 def build_input_state(message: str) -> dict:
     """Return the initial state dict for graph.invoke()."""
     return {
-        "customer_message":  message,
-        "response":          "",
-        "specialist":        "",
-        "retrieved_docs":    [],
+        "customer_message": message,
+        "response": "",
+        "specialist": "",
+        "retrieved_docs": [],
         "compliance_status": "",
-        "blocked_reason":    "",
-        "llamaguard_score":  -1.0,
+        "blocked_reason": "",
+        "llamaguard_score": -1.0,
     }
 
 
@@ -110,8 +112,8 @@ def format_route_label(result: dict) -> str:
         score = result.get("llamaguard_score", -1.0)
         return f"Guard: {guard_badge(blocked_r, score)}"
 
-    sp    = result.get("specialist", "—")
-    cs    = result.get("compliance_status", "")
+    sp = result.get("specialist", "—")
+    cs = result.get("compliance_status", "")
     badge = compliance_badge(cs)
     label = f"Route: {sp}"
     if badge:
@@ -123,13 +125,15 @@ def format_route_label(result: dict) -> str:
 # Streamlit UI
 # ---------------------------------------------------------------------------
 
+
 def _init_session() -> None:
     if "graph" not in st.session_state:
         from langgraph.checkpoint.memory import MemorySaver
-        st.session_state.graph     = build_graph(checkpointer=MemorySaver())
+
+        st.session_state.graph = build_graph(checkpointer=MemorySaver())
         st.session_state.thread_id = str(uuid4())
-        st.session_state.messages  = []
-        st.session_state.routes    = []
+        st.session_state.messages = []
+        st.session_state.routes = []
 
 
 def _sidebar() -> None:
@@ -161,7 +165,9 @@ def _sidebar() -> None:
         st.subheader("Demo settings")
         st.session_state["token_delay"] = st.slider(
             "Token delay (ms)",
-            min_value=0, max_value=100, value=st.session_state.get("token_delay", 0),
+            min_value=0,
+            max_value=100,
+            value=st.session_state.get("token_delay", 0),
             step=5,
             help="Slow down token streaming so the cursor effect is visible. 0 = full speed.",
         )
@@ -181,7 +187,7 @@ def _scroll_to_bottom() -> None:
 
 def _render_history() -> None:
     messages = st.session_state.get("messages", [])
-    routes   = st.session_state.get("routes",   [])
+    routes = st.session_state.get("routes", [])
     assistant_idx = 0
     for msg in messages:
         with st.chat_message(msg["role"]):
@@ -212,8 +218,10 @@ def _handle_hitl() -> bool:
             height=220,
         )
         col1, col2 = st.columns(2)
-        approved  = col1.form_submit_button("✅ Approve & Send", use_container_width=True)
-        discarded = col2.form_submit_button("❌ Discard",         use_container_width=True)
+        approved = col1.form_submit_button(
+            "✅ Approve & Send", use_container_width=True
+        )
+        discarded = col2.form_submit_button("❌ Discard", use_container_width=True)
 
     if approved:
         st.session_state.messages.append({"role": "assistant", "content": edited})
@@ -221,7 +229,9 @@ def _handle_hitl() -> bool:
         del st.session_state.pending_hitl
         st.rerun()
     elif discarded:
-        st.session_state.messages.append({"role": "assistant", "content": SAFE_COMPLIANCE_RESPONSE})
+        st.session_state.messages.append(
+            {"role": "assistant", "content": SAFE_COMPLIANCE_RESPONSE}
+        )
         st.session_state.routes.append(pending["route_label"])
         del st.session_state.pending_hitl
         st.rerun()
@@ -245,7 +255,9 @@ def main() -> None:
     hitl_active = _handle_hitl()
 
     if not hitl_active:
-        prompt = st.chat_input("Ask about BNB deposits, home loans, or investment options…")
+        prompt = st.chat_input(
+            "Ask about BNB deposits, home loans, or investment options…"
+        )
         if prompt:
             st.session_state.messages.append({"role": "user", "content": prompt})
             with st.chat_message("user"):
@@ -255,7 +267,7 @@ def main() -> None:
                 placeholder = st.empty()
 
             delay_ms = st.session_state.get("token_delay", 0)
-            streamer  = _StreamingState(placeholder, token_delay=delay_ms / 1000)
+            streamer = _StreamingState(placeholder, token_delay=delay_ms / 1000)
             _nodes._stream_callback = streamer
             try:
                 result = st.session_state.graph.invoke(
@@ -270,18 +282,22 @@ def main() -> None:
             if needs_human_review(result):
                 placeholder.empty()
                 st.session_state.pending_hitl = {
-                    "response":    result["response"],
+                    "response": result["response"],
                     "route_label": route_label,
                 }
                 st.rerun()
             elif result.get("compliance_status", "").startswith("FAIL"):
                 placeholder.empty()
-                st.session_state.messages.append({"role": "assistant", "content": SAFE_COMPLIANCE_RESPONSE})
+                st.session_state.messages.append(
+                    {"role": "assistant", "content": SAFE_COMPLIANCE_RESPONSE}
+                )
                 st.session_state.routes.append(route_label)
             else:
                 placeholder.markdown(result["response"])
                 st.caption(route_label)
-                st.session_state.messages.append({"role": "assistant", "content": result["response"]})
+                st.session_state.messages.append(
+                    {"role": "assistant", "content": result["response"]}
+                )
                 st.session_state.routes.append(route_label)
 
 
